@@ -97,6 +97,10 @@ return [
                 'label' => 'Password reset',
                 'comment' => ''
             ],
+            'register_autologin' => [
+                'label' => 'Log in after registration',
+                'comment' => 'When Winter.User activates accounts automatically, the register endpoint returns a token and the user. With email activation, the account activation endpoint always returns them.'
+            ],
             'throttle_max_attempts' => [
                 'label' => 'Rate Limit: Max Attempts',
                 'comment' => 'Maximum number of requests allowed per window for login, register, and forgot-password endpoints.'

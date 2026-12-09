@@ -52,7 +52,27 @@ class RegisterController extends Controller
             $this->sendActivationEmail($user);
         }
 
+        if ($activationMode == 'auto' && $this->canAutoLogin()) {
+            $token = $auth->fromUser($user);
+
+            return response()->json(compact('token', 'user'), Response::HTTP_CREATED);
+        }
+
         return response()->json([], Response::HTTP_CREATED);
+    }
+
+    /**
+     * Check if the settings allow logging the user in right after registration.
+     *
+     * Only used when accounts are activated automatically: with email
+     * activation the activation endpoint returns the token instead, and with
+     * manual activation the user cannot log in until an admin activates them.
+     *
+     * @return bool
+     */
+    protected function canAutoLogin(): bool
+    {
+        return (bool) Settings::get('register_autologin', false);
     }
 
     /**

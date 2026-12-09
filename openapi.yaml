@@ -183,7 +183,17 @@ paths:
                   example: "johndoe"
       responses:
         "201":
-          description: Registration successful
+          description: >
+            Registration successful. The body is empty, unless the "Log in after
+            registration" setting is on and Winter.User activates accounts
+            automatically: then it holds the token and the user.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: array
+                    maxItems: 0
+                  - $ref: "#/components/schemas/UserResponse"
         "401":
           description: Registration is disabled
           content:

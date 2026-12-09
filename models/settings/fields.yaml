@@ -126,6 +126,13 @@ tabs:
             type: number
             tab: rluders.jwtauth::lang.settings.tabs.extras
 
+        register_autologin:
+            span: left
+            label: rluders.jwtauth::lang.settings.fields.register_autologin.label
+            comment: rluders.jwtauth::lang.settings.fields.register_autologin.comment
+            type: switch
+            tab: rluders.jwtauth::lang.settings.tabs.extras
+
         throttle_max_attempts:
             span: left
             label: rluders.jwtauth::lang.settings.fields.throttle_max_attempts.label
