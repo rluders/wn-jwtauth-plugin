@@ -61,6 +61,9 @@ class ActivateController extends Controller
 
         $token = $auth->fromUser($user);
 
-        return response()->json(compact('token', 'user'));
+        return response()->json([
+            'token' => $token,
+            'user'  => $user->toJWTResponseArray(),
+        ]);
     }
 }

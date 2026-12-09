@@ -362,6 +362,21 @@ Event::listen('rluders.jwtauth.customClaims', function (&$claims, $user) {
 });
 ```
 
+## Custom User Response Data
+
+The `user` object returned by login, account activation and `GET /api/auth/me` can be extended
+by listening to the `rluders.jwtauth.userResponse` event. The listener receives `(&$data, $user)`,
+where `$data` is the user's array form — add, change or remove entries by reference, for example
+custom attributes or data from the user's relations.
+
+```php
+// In another plugin's boot() method
+Event::listen('rluders.jwtauth.userResponse', function (&$data, $user) {
+    $data['groups']    = $user->groups->pluck('code')->all();
+    $data['full_name'] = trim($user->name . ' ' . $user->surname);
+});
+```
+
 ## OpenAPI / Swagger Spec
 
 A machine-readable API spec is available at [openapi.yaml](openapi.yaml).

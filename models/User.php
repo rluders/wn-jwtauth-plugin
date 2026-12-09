@@ -32,4 +32,20 @@ class User extends BaseUser implements JWTSubject
         Event::dispatch('rluders.jwtauth.customClaims', [&$claims, $this]);
         return $claims;
     }
+
+    /**
+     * Return the user data exposed in API responses (login, activation and /me).
+     *
+     * Starts from the model's array form and fires 'rluders.jwtauth.userResponse' —
+     * listeners receive (&$data, $user) and may add, change or remove entries,
+     * e.g. custom attributes or data loaded from the user's relations.
+     *
+     * @return array
+     */
+    public function toJWTResponseArray(): array
+    {
+        $data = $this->toArray();
+        Event::dispatch('rluders.jwtauth.userResponse', [&$data, $this]);
+        return $data;
+    }
 }

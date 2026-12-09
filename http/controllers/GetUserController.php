@@ -26,6 +26,6 @@ class GetUserController extends Controller
             );
         }
 
-        return response()->json(compact('user'));
+        return response()->json(['user' => $user->toJWTResponseArray()]);
     }
 }
