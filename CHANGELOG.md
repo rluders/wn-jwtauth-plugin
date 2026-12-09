@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.0](https://github.com/rluders/wn-jwtauth-plugin/compare/v2.0.3...v2.1.0) (2026-12-09)
+
+
+### Features
+
+* let plugins extend the user object in auth responses ([#83](https://github.com/rluders/wn-jwtauth-plugin/issues/83)) ([3182554](https://github.com/rluders/wn-jwtauth-plugin/commit/31825547bca56c22cd26742a6570ef85276e97a7)), closes [#62](https://github.com/rluders/wn-jwtauth-plugin/issues/62)
+* optionally log users in after registration ([#84](https://github.com/rluders/wn-jwtauth-plugin/issues/84)) ([c962edf](https://github.com/rluders/wn-jwtauth-plugin/commit/c962edf8f198d53a272ae68fae6cb445ce14684e)), closes [#31](https://github.com/rluders/wn-jwtauth-plugin/issues/31)
+
 ## [2.0.3](https://github.com/rluders/wn-jwtauth-plugin/compare/v2.0.2...v2.0.3) (2026-11-20)
 
 
