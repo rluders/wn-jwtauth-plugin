@@ -25,6 +25,21 @@ class LoginTest extends TestCase
         ->assertJsonStructure(['token', 'user']);
     }
 
+    public function testUserInLoginResponseCanBeExtendedByListeners(): void
+    {
+        \Event::listen('rluders.jwtauth.userResponse', function (&$data, $user) {
+            $data['permissions'] = ['posts.edit'];
+        });
+
+        $this->postJson('/api/auth/login', [
+            'login'    => 'login@example.com',
+            'password' => 'Password1!',
+        ])
+        ->assertStatus(200)
+        ->assertJsonPath('user.email', 'login@example.com')
+        ->assertJsonPath('user.permissions', ['posts.edit']);
+    }
+
     public function testReturns401ForInvalidPassword(): void
     {
         $this->postJson('/api/auth/login', [

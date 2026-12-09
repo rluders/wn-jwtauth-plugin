@@ -16,6 +16,23 @@ class GetUserTest extends TestCase
             ->assertJsonStructure(['user']);
     }
 
+    public function testUserResponseCanBeExtendedByListeners(): void
+    {
+        \Event::listen('rluders.jwtauth.userResponse', function (&$data, $user) {
+            $data['groups'] = $user->groups->pluck('code')->all();
+            $data['initials'] = 'MU';
+        });
+
+        $user  = $this->createUser(['email' => 'me@example.com']);
+        $token = $this->tokenFor($user);
+
+        $this->getJson('/api/auth/me', ['Authorization' => "Bearer {$token}"])
+            ->assertStatus(200)
+            ->assertJsonPath('user.email', 'me@example.com')
+            ->assertJsonPath('user.groups', [])
+            ->assertJsonPath('user.initials', 'MU');
+    }
+
     public function testReturns401WithoutAToken(): void
     {
         $this->getJson('/api/auth/me')

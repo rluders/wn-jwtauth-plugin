@@ -42,7 +42,11 @@ components:
           $ref: "#/components/schemas/User"
 
     User:
+      description: >
+        The user's attributes. Other plugins may add, change or remove fields
+        through the `rluders.jwtauth.userResponse` event.
       type: object
+      additionalProperties: true
       properties:
         id:
           type: integer

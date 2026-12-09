@@ -49,4 +49,44 @@ class UserModelTest extends TestCase
         $this->assertArrayHasKey('role', $claims);
         $this->assertSame('admin', $claims['role']);
     }
+
+    public function testToJWTResponseArrayReturnsTheModelAttributesByDefault(): void
+    {
+        $user = new User();
+        $user->id    = 7;
+        $user->email = 'array@example.com';
+
+        $data = $user->toJWTResponseArray();
+
+        $this->assertSame(7, $data['id']);
+        $this->assertSame('array@example.com', $data['email']);
+    }
+
+    public function testToJWTResponseArrayDispatchesTheUserResponseEvent(): void
+    {
+        Event::fake();
+
+        (new User())->toJWTResponseArray();
+
+        Event::assertDispatched('rluders.jwtauth.userResponse');
+    }
+
+    public function testListenersCanExtendTheUserResponseViaTheEvent(): void
+    {
+        Event::listen('rluders.jwtauth.userResponse', function (&$data, $user) {
+            $data['permissions'] = ['posts.edit'];
+            $data['display_name'] = strtoupper($user->name);
+            unset($data['email']);
+        });
+
+        $user = new User();
+        $user->name  = 'Jane';
+        $user->email = 'jane@example.com';
+
+        $data = $user->toJWTResponseArray();
+
+        $this->assertSame(['posts.edit'], $data['permissions']);
+        $this->assertSame('JANE', $data['display_name']);
+        $this->assertArrayNotHasKey('email', $data);
+    }
 }
