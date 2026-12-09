@@ -46,6 +46,19 @@ $ composer require rluders/jwtauth
 
 You must set a secret token for your application. Do do it, on Winter's Backend access: _Settings > Users > JWTAuth_
 
+## Activation and password reset URLs per installation
+
+The account activation and password reset URLs sent by email are set in the backend (_Settings > Users > JWTAuth > URLs_). To set them per installation instead, for example from the `.env` file, define:
+
+```env
+JWTAUTH_ACTIVATION_URL="http://localhost:8080/account-activation?code={code}"
+JWTAUTH_RESET_PASSWORD_URL="http://localhost:8080/reset-password?code={code}"
+```
+
+When set, these values take precedence over the backend settings, which are left untouched. You can also set `activation_url` and `reset_password_url` in `config/rluders/jwtauth/config.php` of your project.
+
+> Do not call `Settings::set()` from a plugin's `boot()` method to change these URLs: it writes the settings on every request and leaves the fields empty in the backend form.
+
 # Usage
 
 Here's the list of available endpoints for this plugin.

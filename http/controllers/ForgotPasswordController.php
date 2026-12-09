@@ -4,7 +4,6 @@ namespace RLuders\JWTAuth\Http\Controllers;
 
 use Illuminate\Http\Response;
 use RLuders\JWTAuth\Models\User;
-use RLuders\JWTAuth\Models\Settings;
 use Illuminate\Routing\Controller;
 use RLuders\JWTAuth\Classes\ErrorCodes;
 use RLuders\JWTAuth\Http\Requests\ForgotPasswordRequest;
@@ -78,7 +77,7 @@ class ForgotPasswordController extends Controller
      */
     protected function makeResetPasswordUrl(string $code): string
     {
-        $url = Settings::get('reset_password_url');
+        $url = $this->getUrlTemplate('reset_password_url');
         return $this->makeUrl($url, $code);
     }
 }

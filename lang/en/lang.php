@@ -91,11 +91,11 @@ return [
             ],
             'activation_url' => [
                 'label' => 'Account activation',
-                'comment' => ''
+                'comment' => 'Ignored when the JWTAUTH_ACTIVATION_URL environment variable is set.'
             ],
             'reset_password_url' => [
                 'label' => 'Password reset',
-                'comment' => ''
+                'comment' => 'Ignored when the JWTAUTH_RESET_PASSWORD_URL environment variable is set.'
             ],
             'register_autologin' => [
                 'label' => 'Log in after registration',

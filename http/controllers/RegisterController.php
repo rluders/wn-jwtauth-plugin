@@ -7,7 +7,6 @@ use RLuders\JWTAuth\Models\User;
 use Illuminate\Routing\Controller;
 use RLuders\JWTAuth\Classes\ErrorCodes;
 use RLuders\JWTAuth\Classes\JWTAuth;
-use RLuders\JWTAuth\Models\Settings;
 use RLuders\JWTAuth\Http\Requests\RegisterRequest;
 use RLuders\JWTAuth\Http\Controllers\Traits\CanMakeUrl;
 use RLuders\JWTAuth\Http\Responses\ErrorResponse;
@@ -135,7 +134,7 @@ class RegisterController extends Controller
      */
     protected function makeActivationUrl(string $code): string
     {
-        $url = Settings::get('activation_url');
+        $url = $this->getUrlTemplate('activation_url');
         return $this->makeUrl($url, $code);
     }
 }
