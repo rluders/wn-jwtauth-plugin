@@ -52,5 +52,6 @@ class Settings extends Model
         $this->reset_password_url = '/#/auth/reset-password/{code}';
         $this->throttle_max_attempts = 5;
         $this->throttle_decay_minutes = 1;
+        $this->register_autologin = false;
     }
 }

@@ -125,6 +125,24 @@ Here's the list of available endpoints for this plugin.
 []
 ```
 
+### Log in after registration
+
+When `Winter.User` activates new accounts automatically, you can log the user in
+right after registration: turn on _Log in after registration_ in _Settings > Users > JWTAuth_
+(tab _Authorization Settings_). The register endpoint then returns the token and the user:
+
+> Code: 201
+
+```json
+{
+  "token": string,
+  "user": object
+}
+```
+
+With email activation, the account activation endpoint logs the user in instead.
+With manual activation, the user logs in once an administrator activates the account.
+
 **ERROR**
 
 > Code: 401
@@ -160,8 +178,13 @@ Here's the list of available endpoints for this plugin.
 
 > Code: 200
 
+The account is activated and the user is logged in:
+
 ```json
-[]
+{
+  "token": string,
+  "user": object
+}
 ```
 
 **ERROR**
